@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fandi mámám — Prezentace 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* ── BRAND ── */
+      --magenta:        #E23064;
+      --magenta-light:  #F05D88;
+      --magenta-dim:    rgba(232,23,93,.13);
+      --magenta-border: rgba(232,23,93,.3);
+      --bg-dark:        #F2F0EF;
+      --bg-soft:        #ECE7E5;
+      --cream:          #FAF6F3;
+      --text-main:      #4D4D4D;
+      --muted:          #74706F;
+      --on-dark-88:     rgba(77,77,77,.9);
+      --on-dark-65:     rgba(77,77,77,.68);
+      --magenta-grad:   linear-gradient(115deg, #8B0F38 0%, #C2134E 22%, #E8175D 42%, #FF5C8D 57%, #E8175D 70%, #C2134E 86%, #8B0F38 100%);
+      --font-serif:     'Playfair Display', Georgia, serif;
+      --font-body:      'Montserrat', system-ui, sans-serif;
+      /* ── SYSTÉM ── */
+      --r-sm:           4px;
+      --r-md:           14px;
+      --ctrl-h:         68px;
+      --logo-top:       3.8vh;
+      --logo-left:      4.5vw;
+      --logo-clearance: clamp(10vh, 12.5vh, 14vh);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ══════════════════════════════════════
+       DECK
+    ══════════════════════════════════════ */
+    .deck {
+      position: fixed;
+      inset: 0 0 var(--ctrl-h) 0;
+      height: calc(100dvh - var(--ctrl-h));
+      overflow: hidden;
+    }
+
+    /* ══════════════════════════════════════
+       SLIDES — opacity + scale přechod
+    ══════════════════════════════════════ */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      transition: opacity .6s ease, transform .6s ease, visibility .6s;
+      overflow: hidden;
+      color: var(--text-main);
+    }
+    .slide.active {
+      opacity: 1; visibility: visible; transform: scale(1); z-index: 2;
+    }
+    .slide.prev {
+      opacity: 0; transform: scale(.97); z-index: 1;
+    }
+
+    /* ══════════════════════════════════════
+       FOTO POZADÍ — Ken Burns
+    ══════════════════════════════════════ */
+    .slide-bg {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center top;
+      z-index: 0;
+    }
+    .slide.active .slide-bg.ken-burns {
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1)   translate(0,    0);     }
+      to   { transform: scale(1.1) translate(-1.5%, -.8%); }
+    }
+
+    /* ══════════════════════════════════════
+       OVERLAY
+    ══════════════════════════════════════ */
+    .slide-overlay {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    }
+    .overlay-left {
+      background: linear-gradient(105deg,
+        rgba(255,255,255,.94) 0%, rgba(255,255,255,.78) 40%,
+        rgba(255,255,255,.36) 66%, rgba(255,255,255,.12) 100%);
+    }
+    .overlay-vignette {
+      background: radial-gradient(ellipse at center, transparent 28%, rgba(10,10,10,.5) 100%);
+    }
+    .overlay-bw {
+      /* jemný teplý nádech na B&W fotkách */
+      background: linear-gradient(105deg,
+        rgba(255,255,255,.94) 0%, rgba(255,255,255,.78) 38%,
+        rgba(255,255,255,.32) 65%, rgba(255,255,255,.1) 100%);
+    }
+
+    /* ══════════════════════════════════════
+       CONTENT LAYER
+    ══════════════════════════════════════ */
+    .slide-inner {
+      position: relative; z-index: 3;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 5vh 6vw 4vh;
+    }
+    .slide-inner--top    { justify-content: flex-start; }
+    .slide-inner--center { align-items: center; text-align: center; }
+    .slide > .fm-logo + .slide-inner { padding-top: var(--logo-clearance); }
+    .content-narrow { max-width: 820px; }
+
+    /* ══════════════════════════════════════
+       LOGO — diamond M
+    ══════════════════════════════════════ */
+    .fm-logo {
+      position: absolute;
+      top: var(--logo-top);
+      left: var(--logo-left);
+      z-index: 10;
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .fm-logo svg,
+    .fm-name { display: none; }
+    .fm-logo img {
+      display: block;
+      width: clamp(132px, 14vw, 184px);
+      height: auto;
+      filter: none;
+    }
+    .fm-name {
+      display: none;
+    }
+    .fm-name .hl {
+      background: var(--magenta-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .fm-logo--white .fm-name          { color: #fff; }
+    .fm-logo--white .fm-name .hl      { background: none; -webkit-text-fill-color: #fff; }
+
+    /* ══════════════════════════════════════
+       TYPOGRAFIE
+    ══════════════════════════════════════ */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-body);
+      font-size: clamp(.64rem, 1vw, .78rem);
+      font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--magenta-light); margin-bottom: 2vh;
+    }
+    .eyebrow::before {
+      content: ""; width: 24px; height: 2px;
+      background: var(--magenta); display: inline-block; flex-shrink: 0;
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      letter-spacing: -.02em; line-height: 1.1; font-weight: 400;
+    }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.5rem); }
+    h2 { font-size: clamp(2rem, 4.5vw, 4rem); margin-bottom: 2vh; }
+
+    .text-primary {
+      background: var(--magenta-grad);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead {
+      font-size: clamp(.95rem, 1.8vw, 1.55rem);
+      line-height: 1.65; color: var(--on-dark-88);
+      font-weight: 400; max-width: 50ch;
+    }
+
+    /* ══════════════════════════════════════
+       SLIDE 1 — foto přes celý slide + nadpisy
+    ══════════════════════════════════════ */
+    .slide--title { background: #14060f; }
+
+    /* ostrá fotka jako pozadí */
+    .intro-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      z-index: 0;
+      filter: contrast(1.05) saturate(1.12) brightness(1.02);
+    }
+    /* overlay — čisto dole tmavší/magenta, aby text nahoře i dole seděl */
+    .intro-overlay {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(180deg,
+          rgba(20,6,15,.28) 0%,
+          rgba(20,6,15,0) 26%,
+          rgba(20,6,15,0) 44%,
+          rgba(120,16,64,.55) 78%,
+          rgba(140,18,74,.86) 100%);
+    }
+    .intro-content {
+      position: absolute; z-index: 3;
+      left: 0; right: 0; bottom: 0;
+      padding: 0 6vw 7vh;
+      text-align: center;
+    }
+    .intro-content .eyebrow {
+      color: #fff; justify-content: center;
+    }
+    .intro-content .eyebrow::before { background: #fff; }
+    .intro-title {
+      font-family: var(--font-serif);
+      font-weight: 400; line-height: 1.08;
+      letter-spacing: -.02em;
+      color: #fff;
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+      text-shadow: 0 4px 30px rgba(60,4,30,.5);
+      margin-bottom: 2.4vh;
+    }
+    .intro-hashtag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1rem, 2vw, 1.6rem);
+      letter-spacing: .02em;
+      color: #fff;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .title-tags {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2.5vh;
+    }
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 9px 18px; border-radius: var(--r-sm);
+      font-family: var(--font-body);
+      font-size: clamp(.8rem, 1.2vw, 1rem); font-weight: 500;
+      background: var(--magenta-dim); border: 0.5px solid var(--magenta-border);
+      color: var(--on-dark-88);
+    }
+    .tag--magenta {
+      background: rgba(232,23,93,.22); border-color: var(--magenta);
+      color: var(--magenta-light);
+    }
+
+    /* ══════════════════════════════════════
+       SLIDE 3 — STATS / DOPAD
+    ══════════════════════════════════════ */
+    .slide--stats {
+      background:
+        radial-gradient(ellipse 70% 75% at 18% 18%, rgba(226,48,100,.12) 0%, transparent 62%),
+        linear-gradient(145deg, #FAF8F7 0%, #F1EDEA 58%, #EAE3E0 100%);
+    }
+
+    .stats-row {
+      display: flex; gap: 5vw; margin-top: 5vh;
+      flex-wrap: wrap;
+    }
+    .stat-item { flex: 1; min-width: 160px; }
+
+    .stats-row--cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 5vh;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(226,48,100,.16);
+      border-radius: 24px;
+      padding: 42px 40px 36px;
+      box-shadow: 0 22px 65px rgba(74,64,64,.1);
+    }
+
+    .mega-stat {
+      font-family: var(--font-serif);
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 400; line-height: 1;
+      white-space: nowrap;          /* číslo nikdy nezalamuje */
+      background: var(--magenta-grad);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .mega-label {
+      font-size: clamp(.85rem, 1.5vw, 1.2rem);
+      color: var(--on-dark-65);
+      margin-top: .8vh; font-weight: 500; line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════════
+       JAK POMÁHÁME — konkrétní pilíře
+    ══════════════════════════════════════ */
+    .help-layout {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 3vw;
+      align-items: center;
+      width: 100%;
+    }
+
+    .help-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .help-card {
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(226,48,100,.2);
+      border-radius: 18px;
+      padding: 24px 22px;
+      min-height: 145px;
+      box-shadow: 0 14px 44px rgba(74,64,64,.09);
+    }
+
+    .help-card h3 {
+      font-family: var(--font-body);
+      font-size: clamp(.95rem, 1.35vw, 1.18rem);
+      font-weight: 700;
+      color: var(--magenta);
+      margin-bottom: 10px;
+    }
+
+    .help-card p {
+      font-size: clamp(.78rem, 1.05vw, .95rem);
+      line-height: 1.58;
+      color: #5A5050;
+    }
+
+    /* ══════════════════════════════════════
+       BRAND ATMOSPHERE — bokeh
+    ══════════════════════════════════════ */
+    .brand-atmosphere {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+    }
+    .brand-atmosphere span { position: absolute; border-radius: 50%; }
+    .brand-atmosphere span:nth-child(1) {
+      width: 38vw; height: 38vw; top: -14%; left: -10%;
+      background: radial-gradient(circle, rgba(232,23,93,.2) 0%, rgba(232,23,93,.06) 45%, transparent 70%);
+    }
+    .brand-atmosphere span:nth-child(2) {
+      width: 22vw; height: 22vw; top: 8%; right: 10%;
+      background: radial-gradient(circle, rgba(255,92,141,.14) 0%, transparent 65%);
+    }
+    .brand-atmosphere span:nth-child(3) {
+      width: 16vw; height: 16vw; top: 42%; left: 18%;
+      background: radial-gradient(circle, rgba(232,23,93,.13) 0%, transparent 68%);
+    }
+    .brand-atmosphere span:nth-child(4) {
+      width: 28vw; height: 28vw; bottom: -8%; right: -5%;
+      background: radial-gradient(circle, rgba(251,230,239,.14) 0%, rgba(232,23,93,.07) 40%, transparent 72%);
+    }
+    .brand-atmosphere span:nth-child(5) {
+      width: 10vw; height: 10vw; top: 28%; right: 32%;
+      background: radial-gradient(circle, rgba(232,23,93,.24) 0%, transparent 70%);
+    }
+    .brand-atmosphere span:nth-child(6) {
+      width: 8vw; height: 8vw; bottom: 22%; left: 8%;
+      background: radial-gradient(circle, rgba(251,230,239,.28) 0%, transparent 70%);
+    }
+    .brand-atmosphere--animated span { animation: orbDrift 14s ease-in-out infinite; }
+    .brand-atmosphere--animated span:nth-child(2) { animation-delay: -2s; }
+    .brand-atmosphere--animated span:nth-child(3) { animation-delay: -5s; }
+    .brand-atmosphere--animated span:nth-child(4) { animation-delay: -7s; }
+    .brand-atmosphere--animated span:nth-child(5) { animation-delay: -3s; animation-duration: 11s; }
+    .brand-atmosphere--animated span:nth-child(6) { animation-delay: -9s; animation-duration: 16s; }
+    @keyframes orbDrift {
+      0%,100% { transform: translate(0,0) scale(1); opacity: .7; }
+      33%      { transform: translate(1.5vw,-2vh) scale(1.05); opacity: .95; }
+      66%      { transform: translate(-1vw,1.5vh) scale(.97); opacity: .8; }
+    }
+
+    /* ══════════════════════════════════════
+       ANIMACE STAGGER
+    ══════════════════════════════════════ */
+    .anim {
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .slide.active .anim          { opacity: 1; transform: none; }
+    .slide.active .anim-1        { transition-delay: .08s; }
+    .slide.active .anim-2        { transition-delay: .22s; }
+    .slide.active .anim-3        { transition-delay: .38s; }
+    .slide.active .anim-4        { transition-delay: .54s; }
+
+    /* ══════════════════════════════════════
+       JAK SE ZAPOJIT — karty
+    ══════════════════════════════════════ */
+    .slide--join {
+      background:
+        radial-gradient(ellipse 60% 70% at 18% 20%, rgba(226,48,100,.14) 0%, transparent 58%),
+        linear-gradient(145deg, #FAF6F3 0%, #F2ECE9 58%, #EADFDA 100%);
+    }
+    .slide--join .eyebrow         { color: var(--magenta); }
+    .slide--join .eyebrow::before { background: var(--magenta); }
+    .slide--join h2               { color: #1F1A1A; }
+    /* Obsah začíná bezpečně pod logem */
+    .slide--join .slide-inner--top {
+      padding-top: clamp(18vh, 21vh, 23vh);
+    }
+
+    .join-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%;
+    }
+    .join-card {
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(226,48,100,.16);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+      box-shadow: 0 18px 60px rgba(50,20,30,.12);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .join-card:hover { transform: translateY(-3px); box-shadow: 0 24px 70px rgba(50,20,30,.16); }
+    .join-card .jc-ic {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: rgba(226,48,100,.1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .join-card .jc-ic svg { width: 28px; height: 28px; stroke: var(--magenta); }
+    .join-card h3 { font-size: clamp(.95rem, 1.25vw, 1.12rem); font-weight: 700; color: #2B2525; font-family: var(--font-body); }
+    .join-card p  { font-size: clamp(.74rem, .9vw, .86rem); font-weight: 500; color: rgba(43,37,37,.7); line-height: 1.55; font-family: var(--font-body); }
+    .join-card .acct { color: #2B2525; font-weight: 700; }
+
+    /* ══════════════════════════════════════
+       ZÁVĚR
+    ══════════════════════════════════════ */
+    .slide--end {
+      background:
+        radial-gradient(ellipse 60% 70% at 50% 35%, rgba(226,48,100,.14) 0%, transparent 62%),
+        linear-gradient(145deg, #FAF8F7 0%, #F1EDEA 58%, #EAE3E0 100%);
+    }
+
+    /* ══════════════════════════════════════
+       CONTROLS LIŠTA
+    ══════════════════════════════════════ */
+    .controls {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: var(--ctrl-h);
+      background: rgba(6,3,5,.97);
+      border-top: 0.5px solid var(--magenta-border);
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 18px; z-index: 100;
+      backdrop-filter: blur(14px);
+    }
+    .ctrl-btn {
+      background: rgba(22,9,16,.8);
+      border: 0.5px solid var(--magenta-border);
+      color: var(--cream); border-radius: var(--r-sm);
+      padding: 8px 14px; font-size: .77rem; font-weight: 600;
+      cursor: pointer; transition: background .15s, border-color .15s;
+      white-space: nowrap; font-family: var(--font-body);
+    }
+    .ctrl-btn:hover       { background: rgba(232,23,93,.2); border-color: var(--magenta); }
+    .ctrl-btn.active      { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .ctrl-btn--primary    { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .ctrl-btn--primary:hover { background: var(--magenta-light); }
+
+    .slide-counter {
+      font-family: var(--font-body); font-size: .74rem; font-weight: 600;
+      color: var(--muted); white-space: nowrap; min-width: 46px;
+    }
+    .slide-dots { display: flex; align-items: center; gap: 5px; flex: 1; overflow: hidden; }
+    .dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(232,23,93,.1); border: 0.5px solid var(--magenta-border);
+      color: var(--muted); font-size: .6rem; font-weight: 600;
+      cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-family: var(--font-body);
+    }
+    .dot.active            { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+    .dot:hover:not(.active){ background: rgba(232,23,93,.22); color: var(--cream); }
+
+
+    .deck:fullscreen          ~ .controls { display: none; }
+    .deck:-webkit-full-screen ~ .controls { display: none; }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 960px) {
+      .help-layout { grid-template-columns: 1fr; }
+      .stats-row--cards { grid-template-columns: 1fr; }
+      .join-grid { grid-template-columns: repeat(2,1fr); }
+      .slide-inner { padding: 4vh 5vw; }
+      .stats-row { gap: 3vw; }
+    }
+    @media (max-width: 640px) {
+      .join-grid { grid-template-columns: 1fr; }
+      h2 { font-size: clamp(1.9rem,6vw,3rem); }
+      .mega-stat { font-size: clamp(3rem,8vw,5rem); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ═══════════════════════════════════════
+       1 · ÚVOD — split: text vlevo, foto vpravo
+  ════════════════════════════════════════════ -->
+  <section class="slide slide--title active" data-title="Úvod">
+    <img class="intro-photo" src="img/tym.jpg" alt="Tým Fandi mámám" />
+    <div class="intro-overlay"></div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="intro-content">
+      <h1 class="intro-title anim anim-2">
+        Pomáháme maminkám samoživitelkám<br>a jejich dětem.
+      </h1>
+      <span class="intro-hashtag anim anim-3">#mámajejenjedna</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       2 · DOPAD — čísla z webu
+  ════════════════════════════════════════════ -->
+  <section class="slide slide--stats" data-title="Náš dopad">
+    <div class="brand-atmosphere brand-atmosphere--animated" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner">
+      <div class="content-narrow">
+        <p class="eyebrow anim anim-1">Náš dopad</p>
+        <h2 class="anim anim-2">
+          Konkrétní pomoc,<br>
+          která má <span class="text-primary">měřitelný dopad.</span>
+        </h2>
+        <div class="stats-row--cards">
+          <div class="stat-card anim anim-3">
+            <div class="mega-stat">500<span style="-webkit-text-fill-color:var(--magenta);background:none">+</span></div>
+            <div class="mega-label">podpořených<br>maminek samoživitelek</div>
+          </div>
+          <div class="stat-card anim anim-3" style="transition-delay:.42s">
+            <div class="mega-stat">8&nbsp;800<span style="-webkit-text-fill-color:var(--magenta);background:none">+</span></div>
+            <div class="mega-label">uživatelů a uživatelek<br>aplikace FandiMat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       3 · JAK POMÁHÁME — konkrétně
+  ════════════════════════════════════════════ -->
+  <section class="slide slide--stats" data-title="Jak pomáháme">
+    <div class="brand-atmosphere brand-atmosphere--animated" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner">
+      <div class="help-layout">
+        <div>
+          <p class="eyebrow anim anim-1">Jak pomáháme</p>
+          <h2 class="anim anim-2">
+            Zvládnout těžké období<br>
+            <span class="text-primary">krok za krokem.</span>
+          </h2>
+          <p class="lead anim anim-3">
+            Pomáháme maminkám samoživitelkám a jejich dětem konkrétně a transparentně.
+            Na začátku poskytujeme jednorázovou materiální pomoc, ale naše podpora tím nekončí.
+          </p>
+        </div>
+        <div class="help-panel anim anim-4">
+          <article class="help-card">
+            <h3>Poukázky na základní potřeby</h3>
+            <p>Jídlo, drogerie a základní potřeby pro děti i domácnost.</p>
+          </article>
+          <article class="help-card">
+            <h3>2 roky provázení</h3>
+            <p>Komunita Hrdinky samoživitelky, FandiMat a Rozcestník pomoci.</p>
+          </article>
+          <article class="help-card">
+            <h3>Partneři, práce a právo</h3>
+            <p>Nabídky partnerů, pracovní příležitosti i právní poradenství.</p>
+          </article>
+          <article class="help-card">
+            <h3>Konkrétní přání</h3>
+            <p>Dárci a dárkyně mohou plnit další přání maminek a jejich dětí.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       4 · MATERIÁLNÍ POMOC
+  ════════════════════════════════════════════ -->
+  <section class="slide" data-title="Materiální pomoc">
+    <div class="slide-bg ken-burns" style="background-image:url('img/materialni_bw.png')"></div>
+    <div class="slide-overlay overlay-bw"></div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner">
+      <div class="content-narrow">
+        <p class="eyebrow anim anim-1">Jak pomáháme</p>
+        <h2 class="anim anim-2">
+          Na startu dáváme maminkám<br>
+          <span class="text-primary">konkrétní oporu.</span>
+        </h2>
+        <p class="lead anim anim-3">
+          Na začátku projektu poskytujeme jednorázovou materiální pomoc
+          formou poukázek na jídlo, drogerii či základní potřeby pro děti
+          i domácnost. Pomoc je konkrétní, rychlá a navázaná na skutečnou
+          situaci rodiny.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       5 · KOMUNITA HRDINEK
+  ════════════════════════════════════════════ -->
+  <section class="slide" data-title="Komunita Hrdinek">
+    <div class="slide-bg ken-burns" style="background-image:url('img/komunita_bw.png')"></div>
+    <div class="slide-overlay overlay-bw"></div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner">
+      <div class="content-narrow">
+        <p class="eyebrow anim anim-1">Jak pomáháme</p>
+        <h2 class="anim anim-2">
+          Podpora nekončí<br>
+          <span class="text-primary">jednou poukázkou.</span>
+        </h2>
+        <p class="lead anim anim-3">
+          Maminky provázíme po dobu 2 let přes komunitu Hrdinky samoživitelky,
+          FandiMat, Rozcestník pomoci, nabídky partnerů, pracovní příležitosti
+          i právní poradenství. Vybrané příběhy zveřejňujeme a dárci i dárkyně
+          mohou plnit další konkrétní přání maminek a jejich dětí.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       6 · OSVĚTA & FANDIMAT
+  ════════════════════════════════════════════ -->
+  <section class="slide" data-title="Osvěta & FandiMat">
+    <div class="slide-bg ken-burns" style="background-image:url('img/osveta.png')"></div>
+    <div class="slide-overlay overlay-left"></div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner">
+      <div class="content-narrow">
+        <p class="eyebrow anim anim-1">Jak pomáháme</p>
+        <h2 class="anim anim-2">
+          Boříme mýty o samoživitelkách<br>
+          <span class="text-primary">a jejich problémech.</span>
+        </h2>
+        <p class="lead anim anim-3">
+          Chceme změnit pohled společnosti na maminky samoživitelky.
+          Samoživitelky jsou podle nás hrdinky a zaslouží si obdiv i podporu.
+          Díky aplikaci <strong style="color:var(--magenta)">FandiMat</strong>
+          se materiální pomoc dostává tam, kde je potřeba.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       7 · JAK SE ZAPOJIT
+  ════════════════════════════════════════════ -->
+  <section class="slide slide--join" data-title="Jak se zapojit">
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner slide-inner--top">
+      <h2 class="anim anim-1">Pomoct může každý</h2>
+      <div class="join-grid anim anim-3">
+        <div class="join-card">
+          <div class="jc-ic">
+            <svg viewBox="0 0 21 21" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="17" height="12" rx="2"/><path d="M6 7V5a4 4 0 0 1 8 0v2"/>
+            </svg>
+          </div>
+          <h3>Darujte věci</h3>
+          <p>Oblečení, hračky nebo věci, co doma nevyužijete. Do obchodu Nadace Moment v OC Westfield Chodov.</p>
+        </div>
+        <div class="join-card">
+          <div class="jc-ic">
+            <svg viewBox="0 0 21 21" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 18s-8-5.5-8-10.5C2.5 4 4.5 2.5 10.5 5.5c6-3 8-1.5 8 2C18.5 12.5 10.5 18 10.5 18z"/>
+            </svg>
+          </div>
+          <h3>Pravidelné dárcovství</h3>
+          <p>Staňte se dlouhodobým dárcem a podejte konkrétní mamince ruku na delší trať.</p>
+        </div>
+        <div class="join-card">
+          <div class="jc-ic">
+            <svg viewBox="0 0 21 21" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="17" height="12" rx="2"/><path d="M2 9h17M6 13h3"/>
+            </svg>
+          </div>
+          <h3>Finanční dar</h3>
+          <p>Jednorázově na provoz projektu.<br/><span class="acct">281478798/0300</span></p>
+        </div>
+        <div class="join-card">
+          <div class="jc-ic">
+            <svg viewBox="0 0 21 21" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 5H8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="M3 7L1 5M3 13l-2 2"/>
+            </svg>
+          </div>
+          <h3>Sdílejte příběhy</h3>
+          <p>Pomozte příběhům maminek k víc lidem. Sdílejte na sítích nebo stáhněte letáky.</p>
+        </div>
+        <div class="join-card">
+          <div class="jc-ic">
+            <svg viewBox="0 0 21 21" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="11" height="17" rx="2"/><path d="M8 5h5M8 8h5"/><circle cx="10.5" cy="15" r="1" fill="#fff"/>
+            </svg>
+          </div>
+          <h3>Stáhněte FandiMat</h3>
+          <p>Aplikace, která usnadňuje předávání pomoci tam, kde je potřeba.</p>
+        </div>
+        <div class="join-card">
+          <div class="jc-ic">
+            <svg viewBox="0 0 21 21" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="17" height="13" rx="2"/><path d="M7 6V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1"/><path d="M10.5 11v3M9 12.5h3"/>
+            </svg>
+          </div>
+          <h3>Nabídněte práci</h3>
+          <p>Víte o brigádě nebo volném místě? Dejte šanci mamince, která hledá cestu zpět do práce.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       8 · ZÁVĚR
+  ════════════════════════════════════════════ -->
+  <section class="slide slide--end" data-title="Závěr">
+    <div class="brand-atmosphere brand-atmosphere--animated" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="fm-logo"><img src="img/logo_transparent.png" alt="Fandi mámám" /></div>
+    <div class="slide-inner slide-inner--center">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+        <img class="anim anim-1" src="img/logo_icon.png" alt="" style="width:76px;height:auto;border-radius:18px" />
+        <div class="anim anim-2"
+             style="font-family:var(--font-serif);font-size:clamp(2rem,4.6vw,3.6rem);font-weight:400;color:var(--text-main);letter-spacing:-.02em">
+          Fandi mámám
+        </div>
+        <div class="anim anim-2"
+             style="width:44px;height:2px;background:var(--magenta)"></div>
+        <p class="anim anim-3"
+           style="font-size:clamp(.95rem,1.8vw,1.45rem);color:var(--on-dark-65);max-width:34ch;line-height:1.7">
+          Fandíme mámám.<br>Protože máma je jen jedna.
+        </p>
+        <a href="https://www.fandimamam.cz" class="anim anim-4"
+           target="_blank" rel="noopener noreferrer"
+           style="font-size:clamp(1.2rem,2.5vw,2rem);font-weight:800;color:var(--magenta);text-decoration:none;letter-spacing:-.02em">
+          www.fandimamam.cz
+        </a>
+        <div class="anim anim-4"
+             style="font-size:.78rem;font-weight:600;color:rgba(77,77,77,.38);letter-spacing:2px;text-transform:uppercase">
+          #mámajejenjedna
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+
+<!-- ══════════════════════════════════════
+     CONTROLS LIŠTA
+══════════════════════════════════════ -->
+<div class="controls">
+  <button class="ctrl-btn" id="btn-prev" title="Předchozí (←)">←</button>
+  <button class="ctrl-btn" id="btn-next" title="Další (→)">→</button>
+  <span class="slide-counter" id="counter">1 / 9</span>
+  <div class="slide-dots" id="dots"></div>
+  <button class="ctrl-btn ctrl-btn--primary" id="btn-fullscreen" title="Celá obrazovka (F)">⛶</button>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     JS — IIFE
+══════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  const deck   = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const dotsEl = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let current   = 0;
+
+  /* ── Dots ── */
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.textContent = i + 1;
+    dot.title = slide.dataset.title || ('Slide ' + (i + 1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(dot);
+  });
+  const dots = dotsEl.querySelectorAll('.dot');
+
+  /* ── Navigace ── */
+  function goTo(index) {
+    if (index < 0 || index >= slides.length || index === current) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('prev');
+    const old = current;
+    current = index;
+    slides[current].classList.remove('prev');
+    slides[current].classList.add('active');
+    setTimeout(() => slides[old].classList.remove('prev'), 620);
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  document.getElementById('btn-next').addEventListener('click', next);
+  document.getElementById('btn-prev').addEventListener('click', prev);
+
+  /* ── Klávesnice ── */
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, button, select, textarea')) return;
+    if (e.target.closest && e.target.closest('.controls')) return;
+    switch (e.key) {
+      case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft':  case 'PageUp':             e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); goTo(0); break;
+      case 'End':  e.preventDefault(); goTo(slides.length - 1); break;
+      case 'f': case 'F': e.preventDefault(); toggleFullscreen(); break;
+      case 't': case 'T': e.preventDefault(); startTimer(); break;
+      default:
+        if (e.key >= '1' && e.key <= '9') {
+          const n = parseInt(e.key, 10) - 1;
+          if (n < slides.length) goTo(n);
+        }
+    }
+  });
+
+  /* ── Dotek ── */
+  let touchX = 0;
+  deck.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+  deck.addEventListener('touchend',   (e) => {
+    const diff = touchX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
+  }, { passive: true });
+
+  /* ── Fullscreen ── */
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      (deck.requestFullscreen || deck.webkitRequestFullscreen).call(deck);
+    } else {
+      document.exitFullscreen();
+    }
+  }
+  document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+
+}());
+</script>
+</body>
+</html>
